@@ -1553,8 +1553,9 @@ function nfParse(lines){
   lines.forEach(line=>{
     const subs = nfSubjectsIn(line), nums = nfNums(line), field = nfFieldOf(line);
     if(subs.length>=2 && nums.length<subs.length){ header = subs; cur=null; return; }
-    if(header && nums.length>=header.length && field){
-      header.forEach((s,i)=>{ if(res[s][field]==null) res[s][field]=nums[i]; cand[s].push(nums[i]); });
+    const cells = (line.match(/\d+(?:\.\d+)?%?|؟/g)||[]).map(t=> t==='؟'? null : (nfNums(t)[0] ?? null));
+    if(header && cells.length>=header.length && field){
+      header.forEach((s,i)=>{ const n=cells[i]; if(n!=null){ if(res[s][field]==null) res[s][field]=n; cand[s].push(n); } });
       return;
     }
     if(subs.length===1){ cur=subs[0]; curLeft=12; header=null; }
@@ -1592,6 +1593,15 @@ function nfThick(cv,blur){ // تسميك الخط لتسهيل قراءة الأ
   for(let i=0;i<d.data.length;i+=4){ const v=(d.data[i]+d.data[i+1]+d.data[i+2])/3<200?0:255; d.data[i]=d.data[i+1]=d.data[i+2]=v; }
   g.putImageData(d,0,0); return o;
 }
+async function nfReadNum(w1, img, w){
+  const votes={};
+  for(const [s,blur] of [[3,0],[5,3],[3,1.5],[5,1.5],[5,4.5]]){
+    const {data}=await w1.recognize(nfThick(nfCrop(img,w,s,12),blur)); const t=data.text.trim().replace(/%$/,'');
+    if(/^\d+(\.\d+)?$/.test(t)){ const v=votes[t]||(votes[t]={n:0,c:0}); v.n++; v.c=Math.max(v.c,data.confidence); }
+  }
+  const best=Object.entries(votes).sort((a,b)=> (b[1].n-a[1].n) || (b[1].c-a[1].c))[0];
+  return best && (best[1].n>=2 || best[1].c>=40) ? best[0] : null;
+}
 async function nfOcrImages(images, st){
   const T = await nfLoadOcr();
   st.textContent='⏳ تجهيز القراءة الضوئية للعربية (أول مرة قد تستغرق دقيقة)…';
@@ -1617,11 +1627,11 @@ async function nfOcrImages(images, st){
       if(nums.some(n=>ov(n,w)>0.3*a)) continue;
       if(isNum(w.t) && w.c>=60){ nums.push(w); continue; }
       if(/[\u0600-\u06FF]/.test(w.t) && w.c>=75 && w.t.length>2){ words.push(w); continue; }
-      // كلمة قصيرة أو غير واثقة: قد تكون رقماً قرأه النموذج العربي حروفاً — نعيد قراءتها كأرقام
-      let best=null;
-      for(const blur of [3,1.5]){ const {data}=await w1.recognize(nfThick(nfCrop(img,w),blur)); const t=data.text.trim();
-        if(isNum(t) && (!best || data.confidence>best.c)) best={...w,t,c:data.confidence}; }
-      if(best && best.c>=20) nums.push(best); else if(/[\u0600-\u06FF]/.test(w.t) && w.c>=40) words.push(w);
+      // كلمة قصيرة أو غير واثقة: قد تكون رقماً قرأه النموذج العربي حروفاً — نعيد قراءتها كأرقام بعدة تكبيرات ونصوّت
+      const t = await nfReadNum(w1, img, w);
+      if(t) nums.push({...w,t});
+      else if(/[\u0600-\u06FF]/.test(w.t) && w.c>=40) words.push(w);
+      else if(w.t.length<=4) words.push({...w,t:'؟'});   // خانة غير مقروءة: نحفظ موضعها في الجدول
     }
     const all=[...words,...nums].map(w=>({...w, cy:(w.y0+w.y1)/2, h:w.y1-w.y0})).sort((a,b)=>a.cy-b.cy);
     const rows=[]; all.forEach(w=>{ const r=rows.find(r=>Math.abs(r.cy-w.cy)<Math.max(r.h,w.h)*0.6); r? r.ws.push(w) : rows.push({cy:w.cy,h:w.h,ws:[w]}); });
