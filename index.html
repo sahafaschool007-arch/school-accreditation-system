@@ -1553,6 +1553,13 @@ function loadSampleData(){
   go('dashboard');
 }
 function resetAll(){
+  const RESET_PASSWORD = '7230'; // ← غيّر الرقم السري هنا
+  const entered = prompt('أدخل الرقم السري لتصفير البيانات:');
+  if (entered === null) return; // ضغط المستخدم «إلغاء»
+  if (entered.trim() !== RESET_PASSWORD) {
+    alert('❌ الرقم السري غير صحيح، لم يتم تصفير البيانات.');
+    return;
+  }
   if(!confirm('سيتم حذف جميع البيانات المحفوظة نهائياً'+(cloudOn()?' (وستُحذف من المزامنة السحابية المشتركة أيضاً لدى الجميع)':'')+'. هل أنت متأكد؟')) return;
   localStorage.removeItem(STORE_KEY);
   state = loadState();
