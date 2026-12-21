@@ -523,6 +523,10 @@ body.home .content{padding-top:0}
       <!-- ================= NAFES ================= -->
       <section class="view" id="view-nafes">
         <div class="view-head"><h2>حاسبة نتائج وتحليل اختبارات نافس الوطنية</h2><p>المؤشرات 3-1-1-1 إلى 3-1-1-6 — أدخل متوسط درجات المدرسة لحساب الفجوة الأكاديمية ومسار التقدم السنوي.</p></div>
+        <div class="card pad" style="margin-bottom:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; border:2px dashed #f7941d; background:#fffaf3">
+          <button class="btn gold" onclick="nafesPdfPick()">📄 رفع تقرير نافس (PDF) واستخراج النتائج</button>
+          <span id="nfPdfStatus" style="font-size:13px; color:var(--muted)">يقرأ الأرقام من التقرير داخل متصفحك ويعرضها لك للمراجعة قبل الحفظ</span>
+        </div>
         <div class="grid-4" id="nafesInputs" style="grid-template-columns:repeat(3,1fr)"></div>
         <div style="margin:14px 0"><button class="btn primary" onclick="saveNafes()">💾 حفظ وتحليل النتائج</button></div>
         <div class="card pad">
@@ -1465,6 +1469,146 @@ function saveNafes(){
   saveState();
   renderNafesCompare();
   alert('تم حفظ نتائج نافس وتحديث التحليل.');
+}
+/* ===================================================================
+   استنباط نتائج نافس من تقرير PDF (يعمل داخل المتصفح، لا يُرسل الملف لأي خادم)
+   =================================================================== */
+const NF_PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const NF_KEYS = {
+  reading:['القراءة','لغتي','اللغة العربية','القرائية','قراءة'],
+  math:['الرياضيات','رياضيات'],
+  science:['العلوم','علوم']
+};
+const NF_FIELD = {
+  target:['المملكة','الوطني','المستهدف','مستهدف','المتوسط العام','متوسط المملكة','المنطقة'],
+  prev:['السابق','الماضي','السابقة','الدورة الأولى','1446','2024','2023'],
+  cur:['المدرسة','مدرستك','الإتقان','نسبة','الحالي','1447','2025']
+};
+function nfLoadPdfJs(){
+  if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return new Promise((res,rej)=>{
+    const sc = document.createElement('script'); sc.src = NF_PDFJS+'pdf.min.js';
+    sc.onload = ()=>{ pdfjsLib.GlobalWorkerOptions.workerSrc = NF_PDFJS+'pdf.worker.min.js'; res(pdfjsLib); };
+    sc.onerror = ()=> rej(new Error('تعذّر تحميل قارئ PDF — تحقق من الاتصال بالإنترنت'));
+    document.head.appendChild(sc);
+  });
+}
+function nfNorm(t){
+  return String(t||'').normalize('NFKC').replace(/\u0640/g,'')
+    .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٫،](?=\d)/g,'.').replace(/٪/g,'%').replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim();
+}
+const nfK = w => nfNorm(w);
+async function nfPdfLines(file){
+  const lib = await nfLoadPdfJs();
+  const pdf = await lib.getDocument({data: await file.arrayBuffer()}).promise;
+  const lines = [];
+  for(let p=1; p<=Math.min(pdf.numPages,40); p++){
+    const tc = await (await pdf.getPage(p)).getTextContent();
+    const rows = [];
+    tc.items.forEach(it=>{
+      if(!it.str || !it.str.trim()) return;
+      const y = it.transform[5], x = it.transform[4];
+      let r = rows.find(r=>Math.abs(r.y-y)<3); if(!r){ r={y,items:[]}; rows.push(r); }
+      r.items.push({x,s:it.str});
+    });
+    rows.sort((a,b)=>b.y-a.y).forEach(r=>{
+      r.items.sort((a,b)=>b.x-a.x);              // من اليمين لليسار
+      lines.push(nfNorm(r.items.map(i=>i.s).join(' ')));
+    });
+  }
+  // بعض ملفات PDF العربية تُستخرج حروفها معكوسة — نكتشف ذلك ونصحّحه
+  const all = lines.join('\n'), rev = s=>s.split(' ').map(w=>/\d/.test(w)?w:[...w].reverse().join('')).reverse().join(' ');
+  const hits = s=> Object.values(NF_KEYS).flat().filter(k=>s.includes(nfK(k))).length;
+  if(hits(lines.map(rev).join('\n')) > hits(all)) return lines.map(rev);
+  return lines;
+}
+function nfNums(line){
+  return (line.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>n<=100 && !(Number.isInteger(n) && n>=1400) );
+}
+function nfFieldOf(line){
+  for(const f of ['target','prev','cur']) if(NF_FIELD[f].some(k=>line.includes(nfK(k)))) return f;
+  return null;
+}
+function nfSubjectsIn(line){
+  const out=[];
+  for(const [key,ks] of Object.entries(NF_KEYS)){
+    let pos=-1; ks.forEach(k=>{ const i=line.indexOf(nfK(k)); if(i>=0 && (pos<0||i<pos)) pos=i; });
+    if(pos>=0) out.push([key,pos]);
+  }
+  return out.sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+}
+function nfParse(lines){
+  const res = {reading:{},math:{},science:{}}, cand = {reading:[],math:[],science:[]};
+  let header = null;  // جدول: سطر فيه أسماء عدة مواد ثم صفوف أرقام
+  let cur = null, curLeft = 0;
+  lines.forEach(line=>{
+    const subs = nfSubjectsIn(line), nums = nfNums(line), field = nfFieldOf(line);
+    if(subs.length>=2 && nums.length<subs.length){ header = subs; cur=null; return; }
+    if(header && nums.length>=header.length && field){
+      header.forEach((s,i)=>{ if(res[s][field]==null) res[s][field]=nums[i]; cand[s].push(nums[i]); });
+      return;
+    }
+    if(subs.length===1){ cur=subs[0]; curLeft=12; header=null; }
+    if(!cur || curLeft--<=0) return;
+    nums.forEach(n=>{ if(!cand[cur].includes(n)) cand[cur].push(n); });
+    if(!nums.length) return;
+    const f = field || ['cur','target','prev'].find(k=>res[cur][k]==null);
+    if(f && res[cur][f]==null) res[cur][f] = nums[nums.length>1 && field? 0 : 0];
+    // سطر فيه عدة أرقام بدون تسمية: المدرسة ثم المملكة ثم السابق
+    if(!field && nums.length>=2){ ['cur','target','prev'].forEach((k,i)=>{ if(res[cur][k]==null && nums[i]!=null) res[cur][k]=nums[i]; }); }
+  });
+  return {res,cand};
+}
+function nafesPdfPick(){
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='application/pdf,.pdf';
+  inp.onchange=()=>{ if(inp.files[0]) nafesPdfRead(inp.files[0]); }; inp.click();
+}
+async function nafesPdfRead(file){
+  const st=document.getElementById('nfPdfStatus');
+  st.textContent='⏳ جارٍ قراءة التقرير…'; st.style.color='var(--muted)';
+  try{
+    const lines = await nfPdfLines(file);
+    if(!lines.join('').replace(/\s/g,'').length) throw new Error('الملف صورة ممسوحة بلا نص — أدخل الأرقام يدوياً');
+    const {res,cand} = nfParse(lines);
+    const found = Object.values(res).reduce((a,o)=>a+Object.keys(o).length,0);
+    st.textContent = found? `✔ استُخرج ${found} من 9 قيم — راجعها ثم اعتمدها` : '⚠️ لم أتعرف على الأرقام تلقائياً — اخترها من القيم المقترحة';
+    st.style.color = found? 'var(--green)':'var(--coral)';
+    nafesPdfReview(file.name, res, cand, lines);
+  }catch(e){ st.textContent='⚠️ '+(e.message||e); st.style.color='var(--coral)'; }
+}
+function nafesPdfReview(name, res, cand, lines){
+  let box=document.getElementById('nfPdfBox');
+  if(!box){ box=document.createElement('div'); box.id='nfPdfBox'; box.className='card pad'; box.style.marginBottom='14px';
+    document.getElementById('nafesInputs').before(box); }
+  const lbl={cur:'درجة المدرسة الحالية', target:'المتوسط الوطني المستهدف', prev:'درجة العام السابق'};
+  box.innerHTML = `<h4 style="margin:0 0 6px; font-size:15px">📄 القيم المستخرجة من: ${escHtml(name)}</h4>
+    <p style="font-size:12.5px; color:var(--muted); margin:0 0 12px">عدّل أي قيمة غير صحيحة، أو اضغط على رقم مقترح ثم على الخانة لوضعه فيها.</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px">
+    ${NAFES_SUBJECTS.map(([k,label])=>`<div class="nafes-card" style="border:1px solid var(--line); border-radius:14px">
+      <h4 style="margin:0 0 8px">${label}</h4>
+      ${['cur','target','prev'].map(f=>`<div class="nafes-field"><label>${lbl[f]}</label>
+        <input type="number" step="0.01" id="nfx-${k}-${f}" value="${res[k][f]!=null?res[k][f]:''}" onfocus="nfFill(this)"
+          style="${res[k][f]!=null?'background:#fff8ef; border-color:#f7941d':''}"></div>`).join('')}
+      <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:6px">${(cand[k]||[]).slice(0,14).map(n=>`<button class="btn sm" style="padding:2px 8px" onclick="nfPick(${n})">${n}</button>`).join('') || '<small style="color:var(--muted)">لا أرقام قرب اسم المادة</small>'}</div>
+    </div>`).join('')}</div>
+    <details style="margin-top:12px"><summary style="cursor:pointer; font-size:13px; color:var(--indigo-2)">عرض النص المستخرج من التقرير</summary>
+      <pre style="white-space:pre-wrap; max-height:260px; overflow:auto; font-size:12px; background:var(--surface-2); padding:10px; border-radius:10px">${escHtml(lines.join('\n'))}</pre></details>
+    <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap">
+      <button class="btn primary" onclick="nafesPdfApply()">✔ اعتماد القيم وحفظ التحليل</button>
+      <button class="btn" onclick="document.getElementById('nfPdfBox').remove()">إلغاء</button></div>`;
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+let nfPicked=null;
+function nfPick(n){ nfPicked=n; const st=document.getElementById('nfPdfStatus'); st.textContent='اختر الخانة التي تريد وضع '+n+' فيها'; }
+function nfFill(el){ if(nfPicked!=null){ el.value=nfPicked; nfPicked=null; document.getElementById('nfPdfStatus').textContent=''; } }
+function nafesPdfApply(){
+  NAFES_SUBJECTS.forEach(([k])=>['cur','target','prev'].forEach(f=>{
+    const v=document.getElementById(`nfx-${k}-${f}`).value, el=document.getElementById(`nf-${k}-${f}`);
+    if(el) el.value=v;
+  }));
+  document.getElementById('nfPdfBox').remove();
+  saveNafes();
 }
 function renderNafesCompare(live){
   const wrap = document.getElementById('nafesCompare');
