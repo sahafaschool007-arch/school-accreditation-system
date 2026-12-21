@@ -524,8 +524,8 @@ body.home .content{padding-top:0}
       <section class="view" id="view-nafes">
         <div class="view-head"><h2>حاسبة نتائج وتحليل اختبارات نافس الوطنية</h2><p>المؤشرات 3-1-1-1 إلى 3-1-1-6 — أدخل متوسط درجات المدرسة لحساب الفجوة الأكاديمية ومسار التقدم السنوي.</p></div>
         <div class="card pad" style="margin-bottom:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; border:2px dashed #f7941d; background:#fffaf3">
-          <button class="btn gold" onclick="nafesPdfPick()">📄 رفع تقرير نافس (PDF) واستخراج النتائج</button>
-          <span id="nfPdfStatus" style="font-size:13px; color:var(--muted)">يقرأ الأرقام من التقرير داخل متصفحك ويعرضها لك للمراجعة قبل الحفظ</span>
+          <button class="btn gold" onclick="nafesPdfPick()">📄 رفع تقرير نافس (PDF أو صور) واستخراج النتائج</button>
+          <span id="nfPdfStatus" style="font-size:13px; color:var(--muted)">يقرأ التقرير داخل متصفحك — النصي مباشرة، والممسوح ضوئياً أو المصوَّر بالقراءة الضوئية — ثم يعرض الأرقام للمراجعة قبل الحفظ</span>
         </div>
         <div class="grid-4" id="nafesInputs" style="grid-template-columns:repeat(3,1fr)"></div>
         <div style="margin:14px 0"><button class="btn primary" onclick="saveNafes()">💾 حفظ وتحليل النتائج</button></div>
@@ -1499,9 +1499,7 @@ function nfNorm(t){
     .replace(/[٫،](?=\d)/g,'.').replace(/٪/g,'%').replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim();
 }
 const nfK = w => nfNorm(w);
-async function nfPdfLines(file){
-  const lib = await nfLoadPdfJs();
-  const pdf = await lib.getDocument({data: await file.arrayBuffer()}).promise;
+async function nfPdfLines(pdf){
   const lines = [];
   for(let p=1; p<=Math.min(pdf.numPages,40); p++){
     const tc = await (await pdf.getPage(p)).getTextContent();
@@ -1517,6 +1515,9 @@ async function nfPdfLines(file){
       lines.push(nfNorm(r.items.map(i=>i.s).join(' ')));
     });
   }
+  return nfFixDir(lines);
+}
+function nfFixDir(lines){
   // بعض ملفات PDF العربية تُستخرج حروفها معكوسة — نكتشف ذلك ونصحّحه
   const all = lines.join('\n'), rev = s=>s.split(' ').map(w=>/\d/.test(w)?w:[...w].reverse().join('')).reverse().join(' ');
   const hits = s=> Object.values(NF_KEYS).flat().filter(k=>s.includes(nfK(k))).length;
@@ -1524,7 +1525,14 @@ async function nfPdfLines(file){
   return lines;
 }
 function nfNums(line){
-  return (line.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>n<=100 && !(Number.isInteger(n) && n>=1400) );
+  return (line.match(/\d+(?:\.\d+)?/g)||[]).map(tok=>{
+    let n=Number(tok);
+    if(n>100){ // علامة % تُقرأ ضوئياً أحياناً «96» ملتصقة بالرقم
+      const m = tok.match(/^9[56](\d{1,2}(?:\.\d+)?|100(?:\.0+)?)$/) || tok.match(/^(\d{1,2}(?:\.\d+)?)9[56]$/);
+      if(m) n=Number(m[1]);
+    }
+    return n;
+  }).filter(n=>n<=100 && !(Number.isInteger(n) && n>=1400));
 }
 function nfFieldOf(line){
   for(const f of ['target','prev','cur']) if(NF_FIELD[f].some(k=>line.includes(nfK(k)))) return f;
@@ -1560,21 +1568,109 @@ function nfParse(lines){
   });
   return {res,cand};
 }
-function nafesPdfPick(){
-  const inp=document.createElement('input'); inp.type='file'; inp.accept='application/pdf,.pdf';
-  inp.onchange=()=>{ if(inp.files[0]) nafesPdfRead(inp.files[0]); }; inp.click();
+/* ---- قراءة ضوئية (OCR) للتقارير الممسوحة أو المصوّرة ---- */
+const NF_OCR = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+function nfLoadOcr(){
+  if(window.Tesseract) return Promise.resolve(window.Tesseract);
+  return new Promise((res,rej)=>{ const sc=document.createElement('script'); sc.src=NF_OCR;
+    sc.onload=()=>res(window.Tesseract); sc.onerror=()=>rej(new Error('تعذّر تحميل أداة القراءة الضوئية — تحقق من الإنترنت'));
+    document.head.appendChild(sc); });
 }
-async function nafesPdfRead(file){
+async function nfOcrWords(worker, img){
+  const {data}=await worker.recognize(img,{},{blocks:true}); const out=[];
+  (data.blocks||[]).forEach(b=>b.paragraphs.forEach(p=>p.lines.forEach(l=>l.words.forEach(w=>out.push({t:nfNorm(w.text), c:w.confidence, x0:w.bbox.x0, x1:w.bbox.x1, y0:w.bbox.y0, y1:w.bbox.y1})))));
+  return out;
+}
+function nfCrop(img,w,s=3,pad=10){
+  const cc=document.createElement('canvas'), W=(w.x1-w.x0+2*pad), H=(w.y1-w.y0+2*pad);
+  cc.width=W*s; cc.height=H*s; const g=cc.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,cc.width,cc.height);
+  g.drawImage(img, w.x0-pad, w.y0-pad, W, H, 0,0,cc.width,cc.height); return cc;
+}
+function nfThick(cv,blur){ // تسميك الخط لتسهيل قراءة الأرقام
+  const o=document.createElement('canvas'); o.width=cv.width; o.height=cv.height; const g=o.getContext('2d');
+  g.filter=`blur(${blur}px)`; g.drawImage(cv,0,0); const d=g.getImageData(0,0,o.width,o.height);
+  for(let i=0;i<d.data.length;i+=4){ const v=(d.data[i]+d.data[i+1]+d.data[i+2])/3<200?0:255; d.data[i]=d.data[i+1]=d.data[i+2]=v; }
+  g.putImageData(d,0,0); return o;
+}
+async function nfOcrImages(images, st){
+  const T = await nfLoadOcr();
+  st.textContent='⏳ تجهيز القراءة الضوئية للعربية (أول مرة قد تستغرق دقيقة)…';
+  const wa = await T.createWorker(['ara','eng'],1); await wa.setParameters({tessedit_pageseg_mode:'11'});
+  const wn = await T.createWorker(['eng'],1); await wn.setParameters({tessedit_pageseg_mode:'11', tessedit_char_whitelist:'0123456789.%'});
+  const w1 = await T.createWorker(['eng'],1); await w1.setParameters({tessedit_pageseg_mode:'7', tessedit_char_whitelist:'0123456789.%'});
+  const isNum = t=>/^\d+(\.\d+)?%?$/.test(t);
+  const ov=(a,b)=> Math.max(0, Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0)) * Math.max(0, Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0));
+  const lines=[];
+  try{
+  for(let i=0;i<images.length;i++){
+    st.textContent=`⏳ قراءة ضوئية للصفحة ${i+1} من ${images.length}…`;
+    let img = images[i];
+    if(!(img instanceof HTMLCanvasElement)){ // ملف صورة ← لوحة رسم
+      const bm = await createImageBitmap(img), k=Math.max(1, 2000/Math.max(bm.width,bm.height));
+      const c=document.createElement('canvas'); c.width=bm.width*k; c.height=bm.height*k;
+      const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(bm,0,0,c.width,c.height); img=c;
+    }
+    const ar = await nfOcrWords(wa,img), nm = await nfOcrWords(wn,img);
+    const nums = nm.filter(w=>isNum(w.t) && w.c>=50), words = [];
+    for(const w of ar){
+      const a=(w.x1-w.x0)*(w.y1-w.y0);
+      if(nums.some(n=>ov(n,w)>0.3*a)) continue;
+      if(isNum(w.t) && w.c>=60){ nums.push(w); continue; }
+      if(/[\u0600-\u06FF]/.test(w.t) && w.c>=75 && w.t.length>2){ words.push(w); continue; }
+      // كلمة قصيرة أو غير واثقة: قد تكون رقماً قرأه النموذج العربي حروفاً — نعيد قراءتها كأرقام
+      let best=null;
+      for(const blur of [3,1.5]){ const {data}=await w1.recognize(nfThick(nfCrop(img,w),blur)); const t=data.text.trim();
+        if(isNum(t) && (!best || data.confidence>best.c)) best={...w,t,c:data.confidence}; }
+      if(best && best.c>=20) nums.push(best); else if(/[\u0600-\u06FF]/.test(w.t) && w.c>=40) words.push(w);
+    }
+    const all=[...words,...nums].map(w=>({...w, cy:(w.y0+w.y1)/2, h:w.y1-w.y0})).sort((a,b)=>a.cy-b.cy);
+    const rows=[]; all.forEach(w=>{ const r=rows.find(r=>Math.abs(r.cy-w.cy)<Math.max(r.h,w.h)*0.6); r? r.ws.push(w) : rows.push({cy:w.cy,h:w.h,ws:[w]}); });
+    rows.forEach(r=>lines.push(nfNorm(r.ws.sort((a,b)=>b.x1-a.x1).map(w=>w.t).join(' '))));
+  }
+  } finally { await wa.terminate(); await wn.terminate(); await w1.terminate(); }
+  return lines;
+}
+async function nfPdfPageImages(pdf, max){
+  const out=[];
+  for(let p=1;p<=Math.min(pdf.numPages,max);p++){
+    const page=await pdf.getPage(p), vp=page.getViewport({scale:2.5});
+    const c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height;
+    const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
+    await page.render({canvasContext:ctx, viewport:vp}).promise;
+    out.push(c);
+  }
+  return out;
+}
+function nfFound(res){ return Object.values(res).reduce((a,o)=>a+Object.keys(o).length,0); }
+function nafesPdfPick(){
+  const inp=document.createElement('input'); inp.type='file'; inp.multiple=true; inp.accept='application/pdf,.pdf,image/*';
+  inp.onchange=()=>{ if(inp.files.length) nafesPdfRead(Array.from(inp.files)); }; inp.click();
+}
+async function nafesPdfRead(files){
   const st=document.getElementById('nfPdfStatus');
   st.textContent='⏳ جارٍ قراءة التقرير…'; st.style.color='var(--muted)';
+  const name = files.map(f=>f.name).join('، ');
   try{
-    const lines = await nfPdfLines(file);
-    if(!lines.join('').replace(/\s/g,'').length) throw new Error('الملف صورة ممسوحة بلا نص — أدخل الأرقام يدوياً');
-    const {res,cand} = nfParse(lines);
-    const found = Object.values(res).reduce((a,o)=>a+Object.keys(o).length,0);
-    st.textContent = found? `✔ استُخرج ${found} من 9 قيم — راجعها ثم اعتمدها` : '⚠️ لم أتعرف على الأرقام تلقائياً — اخترها من القيم المقترحة';
+    let lines=[], ocr=false;
+    const pdfs = files.filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)), imgs = files.filter(f=>/^image\//.test(f.type));
+    const loaded=[];
+    if(pdfs.length){ const lib=await nfLoadPdfJs();
+      for(const f of pdfs){ const pdf=await lib.getDocument({data: await f.arrayBuffer()}).promise; loaded.push(pdf); lines.push(...await nfPdfLines(pdf)); } }
+    let parsed = nfParse(lines);
+    // لا نص قابل للنسخ، أو لم تُستخرج أرقام كافية ← قراءة ضوئية
+    if(imgs.length || nfFound(parsed.res)<3){
+      ocr=true;
+      const pages=[]; for(const pdf of loaded) pages.push(...await nfPdfPageImages(pdf, 8));
+      const ocrLines = await nfOcrImages([...pages, ...imgs], st);
+      const p2 = nfParse(nfFixDir(ocrLines));
+      if(nfFound(p2.res) >= nfFound(parsed.res)){ parsed=p2; lines=ocrLines; }
+      else lines=[...lines, '— نص القراءة الضوئية —', ...ocrLines];
+    }
+    if(!lines.join('').replace(/\s/g,'').length) throw new Error('لم يُقرأ أي نص من الملف — تأكد من وضوح الصورة');
+    const found = nfFound(parsed.res);
+    st.textContent = (found? `✔ استُخرج ${found} من 9 قيم` : '⚠️ لم أحدد الأرقام تلقائياً — اخترها من القيم المقترحة') + (ocr?' (بالقراءة الضوئية)':'') + ' — راجعها ثم اعتمدها';
     st.style.color = found? 'var(--green)':'var(--coral)';
-    nafesPdfReview(file.name, res, cand, lines);
+    nafesPdfReview(name, parsed.res, parsed.cand, lines);
   }catch(e){ st.textContent='⚠️ '+(e.message||e); st.style.color='var(--coral)'; }
 }
 function nafesPdfReview(name, res, cand, lines){
