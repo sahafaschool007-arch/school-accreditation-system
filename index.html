@@ -8,12 +8,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#12302d; --ink-soft:#3d5552; --muted:#64748b;
-  --bg:#eef3f2; --surface:#ffffff; --surface-2:#f5f9f8;
-  --line:#e2ebe9;
-  --indigo:#0b3d39; --indigo-2:#14796e; --indigo-ghost:#e6f2f0;
-  --gold:#e9b949; --gold-dark:#b7841a;
-  --teal:#0f766e; --teal-ghost:#e0f4f1;
+  --ink:#1f2f36; --ink-soft:#444b50; --muted:#6b7780;
+  --bg:#f2f6f8; --surface:#ffffff; --surface-2:#f6f9fb;
+  --line:#e3ebef;
+  --indigo:#0a4d5f; --indigo-2:#0e7894; --indigo-ghost:#e5f3f7;
+  --gold:#f7941d; --gold-dark:#c96f06;
+  --teal:#0e7894; --teal-ghost:#e3f2f6;
   --coral:#dc2626; --coral-ghost:#fde8e8;
   --amber:#d99a1e; --amber-ghost:#fdf3dc;
   --green:#16a34a; --green-ghost:#e3f7ea;
@@ -277,6 +277,68 @@ input,textarea,select{font-family:inherit; font-size:14px}
   .hero{break-inside:avoid}
 }
 ::-webkit-scrollbar{width:9px} ::-webkit-scrollbar-thumb{background:#cfe3df; border-radius:9px}
+/* ===== تصميم شركة الصحافة التعليمية (أزرق مخضر + برتقالي) ===== */
+.rail{display:none}
+.topbar{background:linear-gradient(120deg,#0e7894 0%,#0a4d5f 100%); color:#fff; border:0; padding:12px 24px; box-shadow:0 10px 30px rgba(10,77,95,.2); flex-wrap:wrap}
+.topbar .school b{color:#fff} .topbar .school span{color:rgba(255,255,255,.75)}
+.topbar .pill{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.2); color:#fff}
+.topbar .btn{background:rgba(255,255,255,.14); color:#fff; border-color:rgba(255,255,255,.25)}
+.tb-brand{display:flex; align-items:center; gap:12px}
+.tb-brand b{font-size:17px; font-weight:800}
+.tb-home{background:#f7941d; color:#fff; border:0; border-radius:12px; padding:8px 14px; font-weight:800; font-size:13px}
+.logo-tile{width:46px; height:46px; background:#fff; border-radius:14px 4px 14px 4px; display:inline-flex; align-items:center; justify-content:center; padding:3px; box-shadow:0 4px 14px rgba(0,0,0,.15); flex-shrink:0}
+.logo-tile img{width:100%; height:100%; object-fit:contain}
+.logo-tile.lg{width:84px; height:84px; border-radius:26px 8px 26px 8px; padding:4px}
+body.home .topbar{display:none}
+.content{max-width:1240px}
+body.home .content{padding-top:0}
+.hero{display:block; background:linear-gradient(135deg,#0e7894 0%,#0a4d5f 70%,#083d4b 100%); border-radius:0 0 40px 40px; margin:0 -26px 0; padding:26px 40px 100px}
+.hero:before{background:radial-gradient(circle at 12% 18%, rgba(247,148,29,.22), transparent 40%), radial-gradient(circle at 90% 80%, rgba(255,255,255,.08), transparent 45%)}
+.hero:after{display:none}
+.hero{overflow:hidden; isolation:isolate}
+.hero-wave{display:none; position:absolute; left:0; right:0; bottom:-1px; width:100%; height:70px; fill:rgba(247,148,29,.16); pointer-events:none}
+.hero-top{position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:26px}
+.brand{display:flex; align-items:center; gap:14px}
+.brand .bn{font-size:19px; font-weight:800}
+.brand .bsub{font-size:13px; color:rgba(255,255,255,.75)}
+.hero-score{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); border-radius:22px 6px 22px 6px; padding:14px 22px}
+.gauge-num{font-size:40px}
+.hero-kicker{color:#ffb25e; font-weight:800; font-size:15px; margin-bottom:6px}
+.hero-title{font-size:36px !important; line-height:1.35; font-weight:800; margin:0 0 10px !important}
+.hero-left p{max-width:640px}
+.hero-acts{margin-top:16px; display:flex; gap:10px; flex-wrap:wrap}
+.btn.glass{background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.3)}
+.btn.gold{background:linear-gradient(135deg,#ffab45,#f7941d); color:#fff; border-color:#f7941d}
+.btn.primary{background:linear-gradient(135deg,#0e7894,#0a4d5f); border-color:#0a4d5f}
+.h-stats{position:relative; z-index:2; margin-top:-62px; display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:30px}
+.h-stat{background:#fff; border-radius:24px 8px 24px 8px; padding:18px 12px; text-align:center; box-shadow:0 12px 30px rgba(10,77,95,.12); border-bottom:4px solid var(--c); display:flex; flex-direction:column; align-items:center; gap:2px}
+.h-stat i{font-style:normal; font-size:24px; width:46px; height:46px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:color-mix(in srgb,var(--c) 13%,#fff); margin-bottom:4px}
+.h-stat b{font-size:30px; font-weight:800; color:var(--c); line-height:1.2}
+.h-stat span{font-size:13px; font-weight:700; color:var(--ink-soft)}
+.sec-h{font-size:19px; font-weight:800; margin:6px 0 14px; display:flex; align-items:center; gap:10px}
+.sec-h:before{content:""; width:14px; height:14px; border-radius:4px 50% 50% 50%; background:#f7941d; transform:rotate(45deg)}
+.tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:30px}
+.tile{background:#fff; border:1px solid var(--line); border-radius:22px 6px 22px 6px; padding:18px 14px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; color:var(--ink); box-shadow:var(--shadow); transition:.2s; position:relative; overflow:hidden}
+.tile:after{content:""; position:absolute; top:0; right:0; left:0; height:4px; background:var(--c)}
+.tile:hover{transform:translateY(-4px); box-shadow:0 16px 32px rgba(10,77,95,.14)}
+.tile .ti{width:56px; height:56px; display:flex; align-items:center; justify-content:center; font-size:26px; border-radius:18px 50% 50% 50%; background:color-mix(in srgb,var(--c) 13%,#fff); margin-bottom:4px}
+.tile b{font-size:15.5px; font-weight:800}
+.tile small{font-size:12.5px; color:var(--muted)}
+.domain-card{border-radius:26px 8px 26px 8px; border-top-width:0 !important; border-bottom:5px solid; text-align:center; align-items:center; padding:22px 18px}
+.domain-card .dic{width:66px; height:66px; border-radius:50% 50% 50% 14px; display:flex; align-items:center; justify-content:center; font-size:30px; margin-bottom:4px}
+.domain-card h3{font-size:18px; font-weight:800}
+.domain-card .pct{font-size:30px; font-weight:800}
+.domain-card .bar-track,.domain-card .meta-row{width:100%}
+.domain-card .goto{font-weight:800}
+.card,.ai-box{border-radius:22px}
+.ind-card{border-radius:20px 6px 20px 6px; border-right:4px solid var(--indigo-2)}
+.ind-code{background:#fff1e0 !important; color:#c96f06 !important}
+.criterion-title h4{color:var(--indigo-2)}
+.view-head h2:before{background:#f7941d}
+.lvl-التقدم{background:#e3f2f6; color:#0e7894}
+@media (max-width:980px){.tiles{grid-template-columns:repeat(3,1fr)} .h-stats{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.tiles,.h-stats{grid-template-columns:repeat(2,1fr)} .h-stat:last-child{grid-column:1/-1} .h-stat{padding:12px 8px} .h-stat b{font-size:24px} .hero{padding:20px 18px 90px; margin:0 -14px} .hero-title{font-size:26px !important} .content{padding:16px 14px 50px} .tb-brand b{font-size:15px}}
+@media print{.h-stats,.tiles,.sec-h,.tb-home{display:none !important}}
 </style>
 </head>
 <body>
@@ -287,7 +349,7 @@ input,textarea,select{font-family:inherit; font-size:14px}
     <div class="rail-brand">
       <div class="mark">ن</div>
       <h1>نُظم للاعتماد المدرسي</h1>
-      <p>تطبيق عملي للتقويم الذاتي وفق 47 مؤشراً</p>
+      <p>تطبيق عملي للتقويم الذاتي وفق 52 مؤشراً</p>
     </div>
     <nav class="rail-nav" id="railNav">
       <div class="rail-group-label">نظرة عامة</div>
@@ -321,6 +383,7 @@ input,textarea,select{font-family:inherit; font-size:14px}
   <!-- ======= Main ======= -->
   <div class="main">
     <div class="topbar">
+      <div class="tb-brand"><button class="tb-home" onclick="go('dashboard')" title="الرئيسية">⌂ الرئيسية</button><span class="logo-tile"><img src="logo%20sahafa-01.png" alt="شعار الصحافة"></span><b id="tbView">لوحة المؤشرات</b></div>
       <div class="school">
         <b id="tbSchoolName">مدرستي</b>
         <span id="tbSchoolMeta">لم يتم إدخال بيانات المدرسة بعد</span>
@@ -338,26 +401,57 @@ input,textarea,select{font-family:inherit; font-size:14px}
       <!-- ================= DASHBOARD ================= -->
       <section class="view active" id="view-dashboard">
         <div class="hero">
-          <div class="hero-left">
-            <span class="tag">هيئة تقويم التعليم والتدريب • 47 مؤشراً</span>
-            <h2>لوحة القيادة الذكية لجاهزية الاعتماد</h2>
-            <p>احتساب موزون مطابق لمنهجية معايير التقويم والتصنيف والاعتماد المدرسي: الإدارة 25%، التعليم والتعلم 35%، نواتج التعلم 25%، البيئة المدرسية 15%.</p>
-            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
-              <button class="btn primary" onclick="loadSampleData()">⬇️ تحميل بيانات نموذجية من تقرير مدرسي فعلي</button>
-              <button class="btn ghost" style="background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.3)" onclick="printDashboardReport()">🖨️ طباعة التقرير الإحصائي والرسوم البيانية</button>
-              <button class="btn ghost" style="background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.3)" onclick="resetAll()">↺ تصفير كل البيانات</button>
+          <svg class="hero-wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,70 C240,130 420,10 640,50 C860,90 1000,20 1200,60 L1200,120 L0,120 Z"/></svg>
+          <div class="hero-top">
+            <div class="brand"><span class="logo-tile lg"><img src="logo%20sahafa-01.png" alt="شعار شركة الصحافة التعليمية"></span>
+              <div><div class="bn" id="heroSchool">ابتدائية الصحافة الأهلية</div><div class="bsub">شركة الصحافة التعليمية</div></div></div>
+            <div class="hero-score">
+              <div class="gauge-num" id="heroScore">0%</div>
+              <div class="gauge-lbl">الدرجة الموزونة الإجمالية</div>
+              <span class="pill hero-badge" id="heroLevel">التهيئة</span>
             </div>
           </div>
-          <div class="hero-score">
-            <div class="gauge-num" id="heroScore">0%</div>
-            <div class="gauge-lbl">الدرجة الموزونة الإجمالية</div>
-            <span class="pill hero-badge" id="heroLevel">التهيئة</span>
+          <div class="hero-left">
+            <div class="hero-kicker">منظومة الاعتماد المدرسي • هيئة تقويم التعليم والتدريب</div>
+            <h2 class="hero-title">التقويم المدرسي الذاتي<br>في منصة واحدة</h2>
+            <p>52 مؤشراً • احتساب موزون: الإدارة 25% • التعليم والتعلم 35% • نواتج التعلم 25% • البيئة المدرسية 15%</p>
+            <div class="hero-acts">
+              <button class="btn gold" onclick="loadSampleData()">⬇️ بيانات نموذجية من تقرير فعلي</button>
+              <button class="btn glass" onclick="printDashboardReport()">🖨️ التقرير الإحصائي</button>
+              <button class="btn glass" onclick="resetAll()">↺ تصفير البيانات</button>
+            </div>
           </div>
         </div>
 
+        <div class="h-stats">
+          <div class="h-stat" style="--c:#0e7894"><i>📋</i><b id="hsInd">52</b><span>إجمالي المؤشرات</span></div>
+          <div class="h-stat" style="--c:#f7941d"><i>📎</i><b id="hsFiles">0</b><span>الشواهد المرفوعة</span></div>
+          <div class="h-stat" style="--c:#12a089"><i>✅</i><b id="hsRated">0</b><span>مؤشرات مقيّمة</span></div>
+          <div class="h-stat" style="--c:#7c4dff"><i>📝</i><b id="hsNotes">0</b><span>الملاحظات</span></div>
+          <div class="h-stat" style="--c:#e4572e"><i>◔</i><b id="hsCov">0%</b><span>تغطية الشواهد</span></div>
+        </div>
+
+        <h3 class="sec-h">أدوات المنظومة</h3>
+        <div class="tiles">
+          <button class="tile" style="--c:#0e7894" onclick="go('guide')"><span class="ti">📘</span><b>الدليل والمنهجية</b><small>المستويات وطريقة الاحتساب</small></button>
+          <button class="tile" style="--c:#f7941d" onclick="go('nafes')"><span class="ti">📊</span><b>حاسبة نافس</b><small>الإتقان والمستهدف والتقدم</small></button>
+          <button class="tile" style="--c:#e4572e" onclick="go('gaps')"><span class="ti">⚠️</span><b>النواقص</b><small>المؤشرات المنخفضة وبلا شواهد</small></button>
+          <button class="tile" style="--c:#12a089" onclick="go('readiness')"><span class="ti">✅</span><b>جاهزية الزيارة</b><small>قائمة التحقق قبل الزيارة</small></button>
+          <button class="tile" style="--c:#0a4d5f" onclick="go('samples')"><span class="ti">🗂️</span><b>العينات</b><small>عينات أعمال الطلاب والمعلمين</small></button>
+          <button class="tile" style="--c:#7c4dff" onclick="go('plc')"><span class="ti">👥</span><b>مجتمعات التعلم</b><small>لقاءات وأثر مهني</small></button>
+          <button class="tile" style="--c:#f7941d" onclick="go('templates')"><span class="ti">📄</span><b>النماذج</b><small>قوالب الشواهد الجاهزة</small></button>
+          <button class="tile" style="--c:#0e7894" onclick="go('committees')"><span class="ti">🏛️</span><b>اللجان</b><small>فرق العمل ومهامها</small></button>
+          <button class="tile" style="--c:#12a089" onclick="go('interviews')"><span class="ti">🎤</span><b>المقابلات</b><small>محاور أسئلة الفريق الزائر</small></button>
+          <button class="tile" style="--c:#e4572e" onclick="printDashboardReport()"><span class="ti">🖨️</span><b>التقارير</b><small>التقرير الإحصائي والرسوم</small></button>
+          <button class="tile" style="--c:#0a4d5f" onclick="go('settings')"><span class="ti">⚙️</span><b>الإعدادات</b><small>المدرسة والمزامنة والرفع</small></button>
+          <button class="tile" style="--c:#7c4dff" onclick="exportJson()"><span class="ti">💾</span><b>نسخة احتياطية</b><small>تصدير البيانات JSON</small></button>
+        </div>
+
+        <h3 class="sec-h">مجالات التقويم</h3>
         <div class="grid-4" id="domainCards"></div>
 
-        <div class="grid-2" style="margin-top:16px">
+        <h3 class="sec-h" style="margin-top:26px">مؤشرات عامة</h3>
+        <div class="grid-2">
           <div class="ai-box">
             <h3>🧠 المساعد الذكي لتشخيص جاهزية الاعتماد الخارجي</h3>
             <div class="sub">تحليل آلي فوري لبيانات الروبك والشواهد لتحديد أولويات التحسين المباشرة.</div>
@@ -365,9 +459,9 @@ input,textarea,select{font-family:inherit; font-size:14px}
           </div>
           <div class="card pad">
             <h3 style="margin:0 0 4px; font-size:15.5px">📎 حالة التوثيق</h3>
-            <div class="sub" style="color:var(--muted); font-size:12.5px; margin-bottom:14px">شواهد الأدلة المرتبطة بروابط Google Drive</div>
+            <div class="sub" style="color:var(--muted); font-size:12.5px; margin-bottom:14px">المؤشرات التي لها ملفات مرفوعة أو روابط Drive</div>
             <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px">
-              <span style="font-size:13px; color:var(--muted)">شواهد بروابط صالحة</span>
+              <span style="font-size:13px; color:var(--muted)">مؤشرات موثّقة بشواهد</span>
               <b id="evCount" style="font-size:22px">0 / 52</b>
             </div>
             <div class="bar-track"><div class="bar-fill" id="evBar" style="width:0%; background:var(--teal)"></div></div>
@@ -376,7 +470,7 @@ input,textarea,select{font-family:inherit; font-size:14px}
               <b id="excCount" style="font-size:18px">0</b>
             </div>
             <div style="margin-top:16px">
-              <button class="btn teal sm" style="width:100%; justify-content:center" onclick="go('settings')">🔗 إعداد ربط Google Drive</button>
+              <button class="btn teal sm" style="width:100%; justify-content:center" onclick="go('settings')">📤 إعداد رفع الشواهد</button>
             </div>
           </div>
         </div>
@@ -613,87 +707,94 @@ input,textarea,select{font-family:inherit; font-size:14px}
    1) DATA MODEL — 52 indicators across 4 domains (official structure)
    =================================================================== */
 const DOMAIN_META = {
-  1:{name:'الإدارة المدرسية', weight:25, note:'التخطيط • قيادة العملية التعليمية • المجتمع المدرسي • التطوير المؤسسي'},
+  1:{name:'الإدارة المدرسية', weight:25, note:'التخطيط • قيادة العملية التعليمية • المجتمع المدرسي • التطوير المؤسسي • حقوق المتعلم وحمايته'},
   2:{name:'التعليم والتعلم', weight:35, note:'بناء خبرات التعلم • تقويم التعلم'},
   3:{name:'نواتج التعلم', weight:25, note:'التحصيل التعليمي • التطور الشخصي والصحي والاجتماعي'},
   4:{name:'البيئة المدرسية', weight:15, note:'المبنى المدرسي • الأمن والسلامة'},
 };
 
-// مطابق حرفياً لنموذج التقويم الذاتي الرسمي (الدورة الأولى) — 47 مؤشراً
+// مطابق لملف المؤشرات المعتمد (52 مؤشراً) — (*) مؤشر أساسي
 const DATA = {
 1:[
  {c:'التخطيط', items:[
-   ['1-1-1-1','تضع المدرسة خطة تشغيلية مكتملة العناصر وفق أهداف تطويرية محددة'],
-   ['1-1-1-2','تتابع المدرسة تنفيذ خطتها وتطورها بما يضمن تحقيق أهدافها'],
+   ['1-1-1-1','تضع المدرسة خطة تشغيلية شاملة وفق أهداف تطويرية محددة'],
+   ['1-1-1-2','تتابع المدرسة تنفيذ خطتها التشغيلية وتطورها بما يضمن تحقيق أهدافها'],
  ]},
  {c:'قيادة العملية التعليمية', items:[
-   ['1-2-1-1','تعزز المدرسة القيم الإسلامية والهوية الوطنية'],
-   ['1-2-1-2','تلتزم المدرسة بقيم مهنة التعليم وأخلاقياتها'],
-   ['1-2-1-3','توفر المدرسة مناخاً آمناً للتعلم والنمو نفسياً واجتماعياً'],
-   ['1-2-1-4','تنشر المدرسة قواعد السلوك والمواظبة، وتتابع تطبيقها'],
-   ['1-2-1-5','توفر المدرسة برامج وأنشطة تربوية داعمة للسلوك الإيجابي'],
-   ['1-2-1-6','توفر المدرسة برامج وأنشطة إثرائية غير صفية؛ لتطوير مواهب المتعلمين وتهيئهم للمستقبل'],
+   ['1-2-1-1','تعزز المدرسة القيم الإسلامية، والهوية الوطنية'],
+   ['1-2-1-2','تطبق المدرسة قيم مهنة التعليم وأخلاقياتها، وتتابع الالتزام بها'],
+   ['1-2-1-3','تطبق المدرسة إجراءات محددة؛ لدعم الانضباط المدرسي، وتتابع الالتزام بها'],
+   ['1-2-1-4','تنفذ المدرسة برامج وأنشطة تربوية داعمة للسلوك الإيجابي لدى المتعلمين، ومنهم ذوو الإعاقة والموهوبون، وتتابعها'],
+   ['1-2-1-5','تنفذ المدرسة برامج وأنشطة إثرائية؛ لتطوير مواهب المتعلمين، وتهيئتهم للمستقبل، وتتابعها'],
  ]},
  {c:'المجتمع المدرسي', items:[
    ['1-3-1-1','تعزز المدرسة بناء العلاقات الإيجابية والتعاون في المجتمع المدرسي'],
    ['1-3-1-2','تعزز المدرسة مشاركة الأسرة في تعلم أبنائهم، والتحضير لمستقبلهم'],
-   ['1-3-1-3','تعزز المدرسة الشراكة المجتمعية لدعم التعلم والتأثير الإيجابي في المجتمع المحلي'],
+   ['1-3-1-3','تعزز المدرسة الشراكة المجتمعية؛ لدعم التعلم والتأثير الإيجابي في المجتمع'],
  ]},
  {c:'التطوير المؤسسي', items:[
-   ['1-4-1-1','توفر المدرسة كادراً تعليمياً مكتملاً ومؤهلاً'],
-   ['1-4-1-2','توفر المدرسة كادراً إدارياً مكتملاً ومؤهلاً'],
-   ['1-4-1-3','تظهر المدرسة ثباتاً واستدامة مالية'],
-   ['1-4-1-4','تشجع المدرسة منسوبيها للحصول على الرخصة المهنية'],
-   ['1-4-1-5','تدعم المدرسة التطوير المهني لمنسوبيها وفقاً لنتائج تقويم الأداء الوظيفي واحتياجاتهم'],
-   ['1-4-1-6','تطبق المدرسة التقويم الذاتي المبني على المعايير المعتمدة من الهيئة'],
-   ['1-4-1-7','تنفذ المدرسة خطة للتحسين بناء على نتائج التقويم المدرسي، وتتابعها'],
+   ['1-4-1-1','(*) توفر المدرسة كادرًا تعليميًا مكتملاً ومؤهلاً بما يتسق مع المهام الموكلة له'],
+   ['1-4-1-2','(*) توفر المدرسة كادرًا إداريًا مكتملاً ومؤهلاً بما يتسق مع المهام الموكلة له'],
+   ['1-4-1-3','(*) تظهر المدرسة الملاءة والاستدامة المالية'],
+   ['1-4-1-4','تدعم المدرسة منسوبيها للحصول على الرخصة المهنية، وتتابعها'],
+   ['1-4-1-5','تدعم المدرسة التطوير المهني لمنسوبيها وفقًا لنتائج التقويم وتحليل احتياجاتهم'],
+   ['1-4-1-6','تطبق المدرسة التقويم الذاتي المبني على المعايير المعتمدة من الهيئة بشكل مستمر'],
+   ['1-4-1-7','تنفذ المدرسة خطة التحسين بناءً على نتائج التقويم المدرسي، وتتابعها'],
+ ]},
+ {c:'حقوق المتعلم وحمايته', items:[
+   ['1-5-1-1','تلتزم المدرسة بالمحافظة على حقوق المتعلمين، وحمايتهم'],
+   ['1-5-1-2','توفر المدرسة مناخًا آمنًا للتعلم والنمو نفسيًا واجتماعيًا'],
  ]},
 ],
 2:[
  {c:'بناء خبرات التعلم', items:[
-   ['2-1-1-1','توفر المدرسة فرصاً متكافئة للتعلم تلبي احتياجات المتعلمين بمن فيهم ذوو الإعاقة والموهوبون'],
-   ['2-1-1-2','تدعم المدرسة تنفيذ المناهج؛ لتحقيق نواتج التعلم المستهدفة وفق الخطة الدراسية'],
-   ['2-1-1-3','تنوع المدرسة في إستراتيجيات التدريس لتلبية احتياجات المتعلمين، ودعم تعلمهم'],
-   ['2-1-1-4','تفعل المدرسة التعلم الإلكتروني لتلبية احتياجات المتعلمين ودعم تعلمهم'],
-   ['2-1-1-5','توفر المدرسة أنشطة تعلم تطبيقية ترتبط بحياة المتعلمين'],
+   ['2-1-1-1','توفر المدرسة فرصًا متكافئة للتعلم تلبي احتياجات المتعلمين، ومنهم ذوو الإعاقة والموهوبون'],
+   ['2-1-1-2','تدعم المدرسة تنفيذ المناهج بما يحقق نواتج التعلم المستهدفة'],
+   ['2-1-1-3','تنوع المدرسة في إستراتيجيات التعليم والتعلم؛ لتلبية احتياجات المتعلمين، ودعم تعلمهم'],
+   ['2-1-1-4','تفعل المدرسة التقنية الرقمية؛ لدعم تعلم المتعلمين وتلبية احتياجاتهم'],
+   ['2-1-1-5','تنفذ المدرسة أنشطة تعلم تطبيقية ترتبط بحياة المتعلمين'],
    ['2-1-1-6','تنمي المدرسة المهارات القرائية والعددية الأساسية لدى المتعلمين'],
-   ['2-1-1-7','تنمي المدرسة مهارات التفكير العليا لدى المتعلمين'],
+   ['2-1-1-7','تنمي المدرسة مهارات التفكير والبحث والابتكار لدى المتعلمين'],
    ['2-1-1-8','تنمي المدرسة المهارات العاطفية والاجتماعية لدى المتعلمين'],
-   ['2-1-1-9','تنمي المدرسة المهارات الرقمية لدى المتعلمين'],
-   ['2-1-1-10','تعزز المدرسة دافعية المتعلمين للتعلم والاستمتاع به'],
+   ['2-1-1-9','تعزز المدرسة دافعية المتعلمين للتعلم، والاستمتاع به'],
  ]},
  {c:'تقويم التعلم', items:[
-   ['2-2-1-1','تقوّم المدرسة أداء المتعلمين باستخدام أساليب وأدوات تقويم متنوعة وفاعلة'],
-   ['2-2-1-2','تحلل المدرسة نتائج التقويم، وتوظفها في تحسين نواتج التعلم بانتظام'],
-   ['2-2-1-3','تقدم المدرسة التغذية الراجعة للمتعلمين بانتظام'],
+   ['2-2-1-1','تطبق المدرسة أساليب وأدوات تقويم متنوعة؛ للكشف عن مستويات أداء المتعلمين المختلفة'],
+   ['2-2-1-2','تطبق المدرسة أساليب وأدوات تقويم متنوعة؛ لتقويم نواتج التعلم المستهدفة في مناهج التعليم'],
+   ['2-2-1-3','تحلل المدرسة نتائج التقويم، وتوظفها في تحسين عمليات التعليم والتعلم والتقويم'],
+   ['2-2-1-4','تقدم المدرسة التغذية الراجعة للمتعلمين وأولياء أمورهم، وتتابع تقدمهم بشكل مستمر'],
  ]},
 ],
 3:[
  {c:'التحصيل التعليمي', items:[
-   ['3-1-1-1','يحقق المتعلمون نتائج متقدمة في مجال القراءة وفقاً للاختبارات الوطنية'],
-   ['3-1-1-2','يحقق المتعلمون نتائج متقدمة في مجال الرياضيات وفقاً للاختبارات الوطنية'],
-   ['3-1-1-3','يحقق المتعلمون نتائج متقدمة في مجال العلوم وفقاً للاختبارات الوطنية'],
+   ['3-1-1-1','يحقق المتعلمون نتائج مرتفعة في مجال القراءة وفقًا للاختبارات الوطنية'],
+   ['3-1-1-2','يحقق المتعلمون نتائج مرتفعة في مجال الرياضيات وفقًا للاختبارات الوطنية'],
+   ['3-1-1-3','يحقق المتعلمون نتائج مرتفعة في مجال العلوم وفقًا للاختبارات الوطنية'],
+   ['3-1-1-4','يحقق المتعلمون تقدمًا في مجال القراءة قياسًا على مستوى أداء المدرسة السابق في الاختبارات الوطنية'],
+   ['3-1-1-5','يحقق المتعلمون تقدمًا في مجال الرياضيات قياسًا على مستوى أداء المدرسة السابق في الاختبارات الوطنية'],
+   ['3-1-1-6','يحقق المتعلمون تقدمًا في مجال العلوم قياسًا على مستوى أداء المدرسة السابق في الاختبارات الوطنية'],
  ]},
  {c:'التطور الشخصي والصحي والاجتماعي', items:[
    ['3-2-1-1','يظهر المتعلمون الاعتزاز بالقيم والهوية الوطنية'],
-   ['3-2-1-2','يظهر المتعلمون اتجاهات إيجابية نحو ذواتهم'],
-   ['3-2-1-3','يظهر المتعلمون التزاماً بالممارسات الصحية السليمة'],
+   ['3-2-1-2','يظهر المتعلمون اتجاهات إيجابية نحو ذواتهم والآخرين'],
+   ['3-2-1-3','يظهر المتعلمون التزامًا بالممارسات الصحية السليمة'],
    ['3-2-1-4','يشارك المتعلمون في الأنشطة المجتمعية والأعمال التطوعية'],
    ['3-2-1-5','يلتزم المتعلمون بقواعد السلوك والانضباط المدرسي'],
-   ['3-2-1-6','يظهر المتعلمون القدرة على البحث والتعلم الذاتي'],
-   ['3-2-1-7','يظهر المتعلمون اعتزازاً بثقافتهم واحتراماً للتنوع الثقافي في المجتمع'],
+   ['3-2-1-6','يظهر المتعلمون الاستقلالية، والقدرة على التعلم الذاتي'],
+   ['3-2-1-7','يظهر المتعلمون اعتزازًا بثقافتهم واحترامًا للتنوع الثقافي في المجتمع'],
  ]},
 ],
 4:[
  {c:'المبنى المدرسي', items:[
-   ['4-1-1-1','تنظيم مبنى المدرسة ملائم لعدد المتعلمين والمرحلة العمرية'],
-   ['4-1-1-2','تتوافر فصول ومعامل ملائمة للعملية التعليمية تلبي احتياجات المتعلمين بمن فيهم ذوو الإعاقة'],
-   ['4-1-1-3','تلبي المرافق والخدمات الساندة احتياجات المتعلمين بمن فيهم ذوو الإعاقة'],
+   ['4-1-1-1','توفر المدرسة مبنى تعليمي يستوفي المواصفات والاشتراطات المعتمدة من حيث النوع والخدمات المساندة'],
+   ['4-1-1-2','تنظيم مبنى المدرسة ملائم لعدد المتعلمين وخصائص المرحلة العمرية، ومنهم ذوو الإعاقة'],
+   ['4-1-1-3','تتوافر فصول ومعامل ملائمة للعملية التعليمية تلبي احتياجات المتعلمين، ومنهم ذوو الإعاقة'],
+   ['4-1-1-4','تلبي المرافق والتجهيزات والخدمات المساندة احتياجات المتعلمين، ومنهم ذوو الإعاقة'],
  ]},
  {c:'الأمن والسلامة', items:[
-   ['4-2-1-1','تتوافر في فصول المدرسة ومعاملها وجميع مرافقها متطلبات الأمن والسلامة'],
-   ['4-2-1-2','تعمل المدرسة على صيانة جميع مرافق المبنى وتجهيزاته بانتظام'],
-   ['4-2-1-3','تعمل المدرسة على نظافة المبنى المدرسي وجميع مرافقه بانتظام'],
+   ['4-2-1-1','تتوافر في مبنى المدرسة ومرافقها جميع متطلبات الأمن والسلامة'],
+   ['4-2-1-2','تتابع المدرسة صيانة المبنى وجميع مرافقه وتجهيزاته بشكل دوري'],
+   ['4-2-1-3','تتابع المدرسة نظافة المبنى المدرسي وجميع مرافقه بشكل مستمر'],
  ]},
 ],
 };
@@ -707,15 +808,15 @@ const SAMPLE_SCHOOL = {
 // مطابقة حرفية 1:1 لتقرير التقويم الذاتي الرسمي (الدورة الأولى) لنفس المدرسة
 const SAMPLE_SCORES = {
  '1-1-1-1':99.25,'1-1-1-2':75.00,
- '1-2-1-1':95.25,'1-2-1-2':98.75,'1-2-1-3':86.50,'1-2-1-4':95.75,'1-2-1-5':89.75,'1-2-1-6':87.25,
+ '1-2-1-1':95.25,'1-2-1-2':98.75,'1-2-1-3':95.75,'1-2-1-4':89.75,'1-2-1-5':87.25,
  '1-3-1-1':99.25,'1-3-1-2':83.75,'1-3-1-3':63.00,
  '1-4-1-1':99.50,'1-4-1-2':100,'1-4-1-3':100,'1-4-1-4':80.50,'1-4-1-5':97.75,'1-4-1-6':99.00,'1-4-1-7':92.50,
- '2-1-1-1':93.25,'2-1-1-2':99.75,'2-1-1-3':92.25,'2-1-1-4':84.75,'2-1-1-5':84.75,'2-1-1-6':91.50,'2-1-1-7':77.50,
- '2-1-1-8':92.50,'2-1-1-9':74.25,'2-1-1-10':92.50,
- '2-2-1-1':83.50,'2-2-1-2':99.50,'2-2-1-3':92.25,
+ '1-5-1-2':86.50,
+ '2-1-1-1':93.25,'2-1-1-2':99.75,'2-1-1-3':92.25,'2-1-1-4':84.75,'2-1-1-5':84.75,'2-1-1-6':91.50,'2-1-1-7':77.50,'2-1-1-8':92.50,'2-1-1-9':92.50,
+ '2-2-1-1':83.50,'2-2-1-3':99.50,'2-2-1-4':92.25,
  '3-1-1-1':80.53,'3-1-1-2':82.46,'3-1-1-3':84.98,
  '3-2-1-1':95.75,'3-2-1-2':96.75,'3-2-1-3':93.75,'3-2-1-4':75.00,'3-2-1-5':98.75,'3-2-1-6':79.75,'3-2-1-7':98.25,
- '4-1-1-1':78.25,'4-1-1-2':84.50,'4-1-1-3':75.00,
+ '4-1-1-2':78.25,'4-1-1-3':84.50,'4-1-1-4':75.00,
  '4-2-1-1':92.25,'4-2-1-2':99.75,'4-2-1-3':95.75,
 };
 
@@ -989,7 +1090,7 @@ function renderDashboard(){
 
   const wrap = document.getElementById('domainCards');
   wrap.innerHTML = '';
-  const barColors = {1:'#14796e',2:'#0284c7',3:'#d99a1e',4:'#dc2626'};
+  const barColors = {1:'#0e7894',2:'#f7941d',3:'#12a089',4:'#e4572e'};
   for(const d in DOMAIN_META){
     const meta = DOMAIN_META[d];
     const avg = domainAverage(+d);
@@ -1594,7 +1695,7 @@ function printBar(label, pct, color){
 }
 function printDashboardReport(){
   const total = weightedTotal(); const lvl = levelOf(total);
-  const colors = {1:'#14796e',2:'#0284c7',3:'#d99a1e',4:'#dc2626'};
+  const colors = {1:'#0e7894',2:'#f7941d',3:'#12a089',4:'#e4572e'};
   let html = `<div style="text-align:center; margin-bottom:18px">
     <h2 style="margin:0">التقرير الإحصائي الشامل للتقويم الذاتي</h2>
     <p style="color:#666">${state.school.name||'المدرسة'} ${state.school.minNo?('— الرقم الوزاري: '+state.school.minNo):''} — تاريخ الطباعة: ${new Date().toLocaleDateString('ar-SA')}</p>
@@ -1619,7 +1720,7 @@ function printDashboardReport(){
 }
 function printDomainReport(d){
   const meta = DOMAIN_META[d];
-  const colors = {1:'#14796e',2:'#0284c7',3:'#d99a1e',4:'#dc2626'};
+  const colors = {1:'#0e7894',2:'#f7941d',3:'#12a089',4:'#e4572e'};
   let html = `<div style="text-align:center; margin-bottom:18px">
     <h2 style="margin:0">تقرير مجال: ${meta.name}</h2>
     <p style="color:#666">${state.school.name||'المدرسة'} — تاريخ الطباعة: ${new Date().toLocaleDateString('ar-SA')}</p>
@@ -1766,6 +1867,44 @@ function renderEverything(){
 }
 renderEverything();
 cloudInit();
+
+/* ===================================================================
+   واجهة الصحافة: الرئيسية بالبطاقات + ترويسة الصفحات الداخلية
+   =================================================================== */
+const VIEW_TITLES = {dashboard:'لوحة المؤشرات', guide:'الدليل والمنهجية', 'domain-1':'الإدارة المدرسية', 'domain-2':'التعليم والتعلم',
+  'domain-3':'نواتج التعلم', 'domain-4':'البيئة المدرسية', nafes:'حاسبة نافس', gaps:'النواقص', samples:'العينات', readiness:'جاهزية الزيارة',
+  plc:'مجتمعات التعلم', templates:'النماذج', committees:'اللجان', interviews:'المقابلات', settings:'الإعدادات'};
+const DOMAIN_ICONS = {1:'🏫', 2:'📖', 3:'🎓', 4:'🛡️'};
+const _goBase = go;
+go = function(view){
+  _goBase(view);
+  document.body.classList.toggle('home', view==='dashboard');
+  const t = document.getElementById('tbView'); if(t) t.textContent = VIEW_TITLES[view] || '';
+};
+const _rdBase = renderDashboard;
+renderDashboard = function(){
+  _rdBase();
+  const all = FLAT.map(i=>state.indicators[i.code]||{});
+  const files = all.reduce((a,r)=>a+((r.files||[]).length),0);
+  const es = evidenceStats();
+  const set = (id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
+  set('hsInd', FLAT.length); set('hsFiles', files);
+  set('hsRated', all.filter(r=>(r.score||0)>0).length);
+  set('hsNotes', all.filter(r=>(r.notes||'').trim()).length);
+  set('hsCov', Math.round(es.ok/es.total*100)+'%');
+  set('heroSchool', (state.school||{}).name || 'ابتدائية الصحافة الأهلية');
+  document.querySelectorAll('#domainCards .domain-card').forEach((c,k)=>{
+    const d = k+1, col = c.style.borderTopColor;
+    c.style.borderBottomColor = col;
+    if(!c.querySelector('.dic')){
+      const ic = document.createElement('div'); ic.className='dic'; ic.textContent = DOMAIN_ICONS[d]||'📁';
+      ic.style.background = 'color-mix(in srgb, '+col+' 14%, #fff)';
+      c.prepend(ic);
+    }
+  });
+};
+document.body.classList.add('home');
+try{ renderDashboard(); }catch(e){}
 </script>
 </body>
 </html>
