@@ -4,29 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>نُظم | منظومة التقويم الذاتي والاعتماد المدرسي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1c2033; --ink-soft:#4a4f6a; --muted:#767c9c;
-  --bg:#eef0fa; --surface:#ffffff; --surface-2:#f6f7fd;
-  --line:#e1e3f2;
-  --indigo:#372f78; --indigo-2:#4b3fa0; --indigo-ghost:#efedfb;
-  --teal:#0e7d78; --teal-ghost:#e4f5f3;
-  --coral:#d94f3d; --coral-ghost:#fbe9e6;
-  --amber:#c68a1a; --amber-ghost:#faf1de;
-  --green:#1f8a5a; --green-ghost:#e5f6ee;
-  --radius:14px;
-  --shadow:0 1px 2px rgba(28,32,51,.04), 0 8px 24px rgba(28,32,51,.06);
+  --ink:#12302d; --ink-soft:#3d5552; --muted:#64748b;
+  --bg:#eef3f2; --surface:#ffffff; --surface-2:#f5f9f8;
+  --line:#e2ebe9;
+  --indigo:#0b3d39; --indigo-2:#14796e; --indigo-ghost:#e6f2f0;
+  --gold:#e9b949; --gold-dark:#b7841a;
+  --teal:#0f766e; --teal-ghost:#e0f4f1;
+  --coral:#dc2626; --coral-ghost:#fde8e8;
+  --amber:#d99a1e; --amber-ghost:#fdf3dc;
+  --green:#16a34a; --green-ghost:#e3f7ea;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(16,58,54,.04), 0 8px 24px rgba(16,58,54,.07);
 }
 *{box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; color-adjust:exact}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Segoe UI","Tahoma",-apple-system,Arial,sans-serif;
+  font-family:"Cairo","Segoe UI","Tahoma",-apple-system,Arial,sans-serif;
   font-size:15px; line-height:1.6;
 }
 a{color:inherit}
 button{font-family:inherit; cursor:pointer}
 input,textarea,select{font-family:inherit; font-size:14px}
+
+/* ===== هوية خضراء-ذهبية ===== */
+.rail{background:linear-gradient(180deg,#0f4f49 0%,#0b3d39 100%)}
+.rail-btn.active{box-shadow:inset -4px 0 0 var(--gold)}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(233,185,73,.14);bottom:-120px;left:30%;pointer-events:none}
+.hero-left .tag{background:rgba(233,185,73,.22); color:#ffe6a3}
+.btn.primary{background:linear-gradient(135deg,#14796e,#0b3d39); border-color:#0b3d39}
+.btn.gold{background:linear-gradient(135deg,#ecc04f,#d99a1e); color:#3b2a05; border-color:#d99a1e; font-weight:700}
+.view-head h2{position:relative; padding-right:14px}
+.view-head h2:before{content:""; position:absolute; right:0; top:6px; bottom:6px; width:5px; border-radius:4px; background:var(--gold)}
+/* ===== رفع الشواهد ===== */
+.up-row{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
+.up-row .btn{flex:1; justify-content:center; min-width:110px}
+.ind-card.drag{outline:3px dashed var(--gold); outline-offset:2px; background:#fffbeb}
+.ev-files{display:flex; flex-direction:column; gap:6px; margin-top:8px}
+.ev-file{display:flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:6px 10px; font-size:12.5px}
+.ev-file .fi{width:26px; height:26px; border-radius:7px; background:var(--teal-ghost); display:flex; align-items:center; justify-content:center; flex-shrink:0}
+.ev-file a{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-decoration:none; font-weight:600; color:var(--ink)}
+.ev-file a:hover{color:var(--indigo-2); text-decoration:underline}
+.ev-file small{color:var(--muted); white-space:nowrap}
+.ev-file button{border:0; background:var(--coral-ghost); color:var(--coral); width:26px; height:26px; border-radius:50%; font-weight:800; flex-shrink:0}
+.up-prog{height:6px; background:var(--line); border-radius:9px; overflow:hidden; margin-top:6px; display:none}
+.up-prog i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--teal),var(--gold)); transition:width .3s}
+.up-prog.on{display:block}
 
 /* ===== Shell layout ===== */
 .shell{display:flex; min-height:100vh}
@@ -37,7 +64,7 @@ input,textarea,select{font-family:inherit; font-size:14px}
 }
 .rail-brand{padding:22px 20px 16px; border-bottom:1px solid rgba(255,255,255,.12)}
 .rail-brand .mark{
-  width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#7a6ff0,#3fb9ad);
+  width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#ecc04f,#d99a1e);
   display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff;margin-bottom:10px;
 }
 .rail-brand h1{font-size:17px;margin:0 0 2px;font-weight:800;letter-spacing:.2px}
@@ -71,7 +98,7 @@ input,textarea,select{font-family:inherit; font-size:14px}
 .pill.big{font-size:14px}
 .pill .n{font-weight:800}
 .lvl-التميز{background:var(--green-ghost); color:var(--green); border-color:transparent}
-.lvl-التقدم{background:#e6ecfb; color:var(--indigo-2); border-color:transparent}
+.lvl-التقدم{background:#e0f2fe; color:#0369a1; border-color:transparent}
 .lvl-الانطلاق{background:var(--amber-ghost); color:var(--amber); border-color:transparent}
 .lvl-التهيئة{background:var(--coral-ghost); color:var(--coral); border-color:transparent}
 .lvl-لمبدأ{background:#eee; color:#888; border-color:transparent}
@@ -96,7 +123,7 @@ input,textarea,select{font-family:inherit; font-size:14px}
 @media (max-width:980px){.grid-4{grid-template-columns:repeat(2,1fr)} .grid-2{grid-template-columns:1fr}}
 
 .hero{
-  background:linear-gradient(120deg, var(--indigo) 0%, #2a2560 100%);
+  background:linear-gradient(120deg, #14796e 0%, #0b3d39 100%);
   color:#fff; border-radius:18px; padding:26px 28px; display:flex; justify-content:space-between; gap:24px;
   margin-bottom:18px; overflow:hidden; position:relative;
 }
@@ -135,7 +162,7 @@ input,textarea,select{font-family:inherit; font-size:14px}
   border:1px solid var(--line); background:var(--surface); color:var(--ink); padding:9px 15px;
   border-radius:10px; font-size:13.5px; font-weight:700; display:inline-flex; align-items:center; gap:7px;
 }
-.btn:hover{border-color:#c9cceb}
+.btn:hover{border-color:#cfe3df}
 .btn.primary{background:var(--indigo); color:#fff; border-color:var(--indigo)}
 .btn.primary:hover{background:var(--indigo-2)}
 .btn.teal{background:var(--teal); color:#fff; border-color:var(--teal)}
@@ -249,7 +276,7 @@ input,textarea,select{font-family:inherit; font-size:14px}
   .grid-4 > *, .grid-2 > *{margin-bottom:12px}
   .hero{break-inside:avoid}
 }
-::-webkit-scrollbar{width:9px} ::-webkit-scrollbar-thumb{background:#c8cbe8; border-radius:9px}
+::-webkit-scrollbar{width:9px} ::-webkit-scrollbar-thumb{background:#cfe3df; border-radius:9px}
 </style>
 </head>
 <body>
@@ -550,6 +577,17 @@ input,textarea,select{font-family:inherit; font-size:14px}
           <div id="cloudStatus" style="margin-top:10px; font-size:12.5px; color:var(--muted)"></div>
         </div>
 
+        <div class="section-title">📤 رفع الشواهد مباشرة (بدون نسخ روابط)</div>
+        <div class="help-note">
+          يرفع زر «⬆️ رفع ملفات» أو «📷 تصوير» بجانب كل مؤشر الملفَ مباشرة إلى Drive المدرسة عبر نفس Apps Script المستخدم في المزامنة،
+          ويُنشئ مجلداً لكل مجال ومؤشر داخل «شواهد الاعتماد المدرسي»، ثم يُضاف رابط الملف للمؤشر تلقائياً ويراه جميع المستخدمين.
+          الصور الكبيرة تُصغَّر قبل الرفع، والحد الأقصى للملف الواحد 25 م.ب. يتطلب ذلك إضافة ملف <b>Upload.gs</b> إلى مشروع Apps Script مرة واحدة.
+        </div>
+        <div class="card pad" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+          <button class="btn primary" onclick="testUpload()">🧪 اختبار جاهزية الرفع</button>
+          <span id="upStatus" style="font-size:12.5px; color:var(--muted)"></span>
+        </div>
+
         <div class="section-title">🗃️ إدارة البيانات</div>
         <div class="card pad" style="display:flex; gap:10px; flex-wrap:wrap">
           <button class="btn" onclick="exportJson()">⬇️ تصدير نسخة احتياطية JSON</button>
@@ -694,7 +732,7 @@ let state = loadState();
 
 function defaultState(){
   const indicators = {};
-  FLAT.forEach(i=> indicators[i.code] = {score:0, evidence:'', notes:'', ts:0});
+  FLAT.forEach(i=> indicators[i.code] = {score:0, evidence:'', notes:'', files:[], ts:0});
   return {
     school:{name:'', minNo:'', admin:'', office:'', type:'حكومي', stage:'ابتدائية', gender:'بنين', students:'', teachers:''},
     indicators,
@@ -897,11 +935,15 @@ function weightedTotal(){
 function isValidDriveLink(url){
   return !!url && /drive\.google\.com|docs\.google\.com/i.test(url);
 }
+function hasEvi(code){
+  const rec = state.indicators[code] || {};
+  return isValidDriveLink(rec.evidence) || ((rec.files||[]).length>0);
+}
 function evidenceStats(){
   let ok=0, exc=0;
   FLAT.forEach(i=>{
     const rec = state.indicators[i.code];
-    if(isValidDriveLink(rec.evidence)) ok++;
+    if(hasEvi(i.code)) ok++;
     if((rec.score||0) >= 90) exc++;
   });
   return {ok, exc, total:FLAT.length};
@@ -947,13 +989,13 @@ function renderDashboard(){
 
   const wrap = document.getElementById('domainCards');
   wrap.innerHTML = '';
-  const barColors = {1:'#4b3fa0',2:'#0e7d78',3:'#c68a1a',4:'#d94f3d'};
+  const barColors = {1:'#14796e',2:'#0284c7',3:'#d99a1e',4:'#dc2626'};
   for(const d in DOMAIN_META){
     const meta = DOMAIN_META[d];
     const avg = domainAverage(+d);
     const items = FLAT.filter(i=>i.domain===+d);
     const done = items.filter(i=>(state.indicators[i.code].score||0)>0).length;
-    const links = items.filter(i=>isValidDriveLink(state.indicators[i.code].evidence)).length;
+    const links = items.filter(i=>hasEvi(i.code)).length;
     const card = document.createElement('div');
     card.className = 'card domain-card';
     card.style.borderTopColor = barColors[d];
@@ -976,7 +1018,7 @@ function renderDashboard(){
   document.getElementById('excCount').textContent = es.exc;
 
   // AI diagnostic: pick weakest 5 indicators (score>0 but <75, or score=0)
-  const ranked = FLAT.map(i=>({...i, score: state.indicators[i.code].score||0, evi: state.indicators[i.code].evidence}))
+  const ranked = FLAT.map(i=>({...i, score: state.indicators[i.code].score||0, evi: hasEvi(i.code)}))
     .sort((a,b)=> a.score-b.score).slice(0,5);
   const box = document.getElementById('aiDiag');
   if(ranked.every(r=>r.score===0 && !state.school.name)){
@@ -989,7 +1031,7 @@ function renderDashboard(){
       else if(r.score>=50){dotColor='var(--amber)'; advice='يتطلب تحسينات ملموسة خلال الفصل الحالي وتوثيق شواهد إضافية.';}
       else if(r.score>0){dotColor='var(--coral)'; advice='أولوية عاجلة: يتطلب تدخلاً جوهرياً وخطة تحسين موثّقة قبل الزيارة.';}
       else {dotColor='#bbb'; advice='لم يتم تقييم هذا المؤشر بعد — أضف الدرجة والشاهد الآن.';}
-      const evTag = isValidDriveLink(r.evi) ? '' : ' — بلا شاهد موثّق على Drive';
+      const evTag = r.evi ? '' : ' — بلا شاهد موثّق على Drive';
       return `<div class="ai-item"><span class="dot" style="background:${dotColor}"></span>
         <div><b>${r.code} — ${r.text}</b><p>${advice}${evTag}</p></div></div>`;
     }).join('');
@@ -1025,7 +1067,7 @@ function renderDomainView(d){
     block.items.forEach(([code,text])=>{
       const rec = state.indicators[code];
       const lvl = levelOf(rec.score||0);
-      const validEvi = isValidDriveLink(rec.evidence);
+      const validEvi = hasEvi(code);
       html += `
       <div class="card ind-card" id="card-${code}">
         <div class="ind-top">
@@ -1041,13 +1083,19 @@ function renderDomainView(d){
             </div>
           </div>
           <div>
-            <span class="field-lbl">رابط الشاهد (Google Drive)</span>
+            <span class="field-lbl">الشواهد (رفع مباشر أو رابط Drive) — يمكنك سحب الملفات وإفلاتها على البطاقة</span>
             <div class="evi-row">
               <input type="text" placeholder="الصق رابط ملف/مجلد Drive هنا" value="${rec.evidence||''}" oninput="updateEvidence('${code}', this.value)">
               <button class="btn sm" title="فتح Drive لرفع ملف" onclick="attachFromDrive('${code}')">📁</button>
               ${validEvi? `<a class="btn sm" href="${rec.evidence}" target="_blank" title="فتح الملف">↗</a>` : ''}
             </div>
-            <div class="evi-status ${validEvi?'ok':'bad'}" id="evi-${code}">${validEvi? '✔ رابط Drive صالح ومرتبط':'— لم يُرفق شاهد بعد'}</div>
+            <div class="up-row">
+              <button class="btn sm primary" onclick="pickEvidence('${code}',false)">⬆️ رفع ملفات</button>
+              <button class="btn sm gold" onclick="pickEvidence('${code}',true)">📷 تصوير</button>
+            </div>
+            <div class="up-prog" id="prog-${code}"><i></i></div>
+            <div class="evi-status ${validEvi?'ok':'bad'}" id="evi-${code}">${eviStatusText(code)}</div>
+            <div class="ev-files" id="files-${code}">${filesHtml(code)}</div>
           </div>
         </div>
         <textarea class="ind-notes" placeholder="ملاحظات فريق التقويم الذاتي..." oninput="updateNotes('${code}', this.value)">${rec.notes||''}</textarea>
@@ -1058,6 +1106,119 @@ function renderDomainView(d){
   el.innerHTML = html;
 }
 function renderAllDomains(){ for(const d in DOMAIN_META) renderDomainView(+d); }
+/* ===================================================================
+   6b) رفع الشواهد مباشرة إلى Google Drive عبر Apps Script
+   =================================================================== */
+const UP_MAX_MB = 25;
+function fmtSize(b){ if(!b) return ''; return b>1048576 ? (b/1048576).toFixed(1)+' م.ب' : Math.max(1,Math.round(b/1024))+' ك.ب'; }
+function fileIcon(m,n){ m=m||''; n=(n||'').toLowerCase();
+  if(m.startsWith('image/')) return '🖼️'; if(m.includes('pdf')||n.endsWith('.pdf')) return '📕';
+  if(/word|\.docx?$/.test(m+n)) return '📘'; if(/sheet|excel|\.xlsx?$/.test(m+n)) return '📗';
+  if(/presentation|powerpoint|\.pptx?$/.test(m+n)) return '📙'; if(m.startsWith('video/')) return '🎬'; return '📄'; }
+function escHtml(t){ return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function eviStatusText(code){
+  const rec = state.indicators[code]||{}; const n = (rec.files||[]).length; const link = isValidDriveLink(rec.evidence);
+  if(!n && !link) return '— لم يُرفق شاهد بعد';
+  return '✔ ' + [n? n+' ملف مرفوع' : '', link? 'رابط Drive مرتبط' : ''].filter(Boolean).join(' + ');
+}
+function filesHtml(code){
+  const files = (state.indicators[code]||{}).files||[];
+  return files.map(f=>`<div class="ev-file"><span class="fi">${fileIcon(f.mime,f.name)}</span>
+    <a href="${escHtml(f.url)}" target="_blank" rel="noopener" title="${escHtml(f.name)}">${escHtml(f.name)}</a>
+    <small>${fmtSize(f.size)}</small>
+    <button title="حذف الشاهد" onclick="deleteEvidence('${code}','${f.id}')">×</button></div>`).join('');
+}
+function refreshEvi(code){
+  const st = document.getElementById('evi-'+code), fl = document.getElementById('files-'+code);
+  if(st){ st.textContent = eviStatusText(code); st.className = 'evi-status '+(hasEvi(code)?'ok':'bad'); }
+  if(fl) fl.innerHTML = filesHtml(code);
+  renderTopbar(); renderDashboardLite();
+}
+function setProg(code, pct){
+  const p = document.getElementById('prog-'+code); if(!p) return;
+  p.classList.toggle('on', pct!=null); p.querySelector('i').style.width = (pct||0)+'%';
+}
+function pickEvidence(code, camera){
+  if(!cloudOn()){ alert('لرفع الشواهد مباشرة فعّل المزامنة السحابية أولاً من «الإعدادات» (رابط Web App والرمز).'); return; }
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  if(camera){ inp.accept = 'image/*'; inp.setAttribute('capture','environment'); }
+  else { inp.multiple = true; inp.accept = '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.gif,.webp,.heic,.mp4,.mov'; }
+  inp.onchange = ()=> uploadFiles(code, Array.from(inp.files||[]));
+  inp.click();
+}
+function readB64(blob){
+  return new Promise((res,rej)=>{ const r = new FileReader(); r.onload = ()=> res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+}
+async function shrinkImage(file){
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size < 1.2*1048576) return file;
+  try{
+    const img = await new Promise((res,rej)=>{ const i = new Image(); i.onload=()=>res(i); i.onerror=rej; i.src = URL.createObjectURL(file); });
+    const k = Math.min(1, 1800/Math.max(img.width,img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(img.src);
+    const b = await new Promise(res=> c.toBlob(res,'image/jpeg',0.82));
+    if(!b || b.size >= file.size) return file;
+    return new File([b], file.name.replace(/\.(png|webp|jpe?g)$/i,'')+'.jpg', {type:'image/jpeg'});
+  }catch(e){ return file; }
+}
+async function uploadFiles(code, files){
+  if(!files.length) return;
+  if(!cloudOn()){ alert('فعّل المزامنة السحابية أولاً من «الإعدادات».'); return; }
+  const item = FLAT.find(i=>i.code===code);
+  const st = document.getElementById('evi-'+code);
+  let done = 0, fails = [];
+  for(const f0 of files){
+    if(f0.size > UP_MAX_MB*1048576){ fails.push(f0.name+' (أكبر من '+UP_MAX_MB+' م.ب)'); continue; }
+    if(st){ st.className='evi-status'; st.textContent = `⏳ جارٍ رفع ${done+1} من ${files.length}: ${f0.name}`; }
+    setProg(code, Math.round(done/files.length*100)+8);
+    try{
+      const f = await shrinkImage(f0);
+      const data = await readB64(f);
+      const r = await fetch(cloud.url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({code:cloud.code, action:'upload', indicator:code, domain:item?item.domain:'',
+          indicatorText:item?item.text:'', name:f.name, mime:f.type||'application/octet-stream', data})});
+      const j = await r.json();
+      if(j.error || !j.file) throw new Error(j.error==='unauthorized'?'رمز الدخول غير صحيح':(j.error||'لم يُفعَّل الرفع في Apps Script بعد'));
+      const rec = state.indicators[code];
+      rec.files = rec.files||[]; rec.files.push(Object.assign({by:(state.school||{}).admin||'', at:Date.now()}, j.file));
+      rec.ts = Date.now(); saveState(); refreshEvi(code);
+      done++;
+    }catch(e){ fails.push(f0.name+' — '+(e.message||e)); }
+  }
+  setProg(code, null); refreshEvi(code);
+  if(fails.length) alert('تعذّر رفع:\n• '+fails.join('\n• ') + '\n\nإن ظهر «لم يُفعَّل الرفع» فأضف ملف Upload.gs إلى مشروع Apps Script وانشر إصداراً جديداً.');
+}
+
+async function testUpload(){
+  const el = document.getElementById('upStatus');
+  if(!cloudOn()){ el.textContent='⚠️ فعّل المزامنة السحابية أولاً.'; return; }
+  el.textContent='جارٍ الفحص...';
+  try{
+    const r = await fetch(cloud.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({code:cloud.code, action:'ping'})});
+    const j = await r.json();
+    if(j.upload){ el.style.color='var(--green)'; el.textContent='✔ الرفع المباشر جاهز — مجلد الشواهد: '+(j.folder||''); }
+    else throw new Error(j.error||'Upload.gs غير مضاف أو لم يُنشر إصدار جديد');
+  }catch(e){ el.style.color='var(--coral)'; el.textContent='⚠️ '+(e.message||e); }
+}
+async function deleteEvidence(code, id){
+  const rec = state.indicators[code]; const f = (rec.files||[]).find(x=>x.id===id);
+  if(!f || !confirm('حذف الشاهد «'+f.name+'»؟ سيُنقل الملف إلى سلة Drive.')) return;
+  try{
+    const r = await fetch(cloud.url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({code:cloud.code, action:'delete', fileId:id})});
+    const j = await r.json(); if(j.error) throw new Error(j.error);
+  }catch(e){ if(!confirm('تعذّر حذفه من Drive ('+(e.message||e)+'). إزالته من المنصة فقط؟')) return; }
+  rec.files = rec.files.filter(x=>x.id!==id); rec.ts = Date.now(); saveState(); refreshEvi(code);
+}
+document.addEventListener('dragover', e=>{ const c = e.target.closest && e.target.closest('.ind-card'); if(c){ e.preventDefault(); c.classList.add('drag'); } });
+document.addEventListener('dragleave', e=>{ const c = e.target.closest && e.target.closest('.ind-card'); if(c && !c.contains(e.relatedTarget)) c.classList.remove('drag'); });
+document.addEventListener('drop', e=>{
+  const c = e.target.closest && e.target.closest('.ind-card'); if(!c) return;
+  e.preventDefault(); c.classList.remove('drag');
+  const code = c.id.replace('card-',''); uploadFiles(code, Array.from(e.dataTransfer.files||[]));
+});
+
 
 function updateScore(code, val){
   state.indicators[code].score = +val; state.indicators[code].ts = Date.now();
@@ -1069,9 +1230,9 @@ function updateScore(code, val){
 }
 function updateEvidence(code, val){
   state.indicators[code].evidence = val.trim(); state.indicators[code].ts = Date.now();
-  const ok = isValidDriveLink(val);
+  const ok = hasEvi(code);
   const st = document.getElementById('evi-'+code);
-  if(st){ st.textContent = ok? '✔ رابط Drive صالح ومرتبط' : '— لم يُرفق شاهد بعد'; st.className = 'evi-status '+(ok?'ok':'bad'); }
+  if(st){ st.textContent = eviStatusText(code); st.className = 'evi-status '+(ok?'ok':'bad'); }
   saveState(); renderDashboardLite();
 }
 function updateNotes(code, val){ state.indicators[code].notes = val; state.indicators[code].ts = Date.now(); saveState(); }
@@ -1206,7 +1367,7 @@ function saveNafes(){
 }
 function renderNafesCompare(live){
   const wrap = document.getElementById('nafesCompare');
-  const colors = {cur:'#4b3fa0', target:'#0e7d78', prev:'#c68a1a'};
+  const colors = {cur:'#14796e', target:'#0284c7', prev:'#d99a1e'};
   let html='';
   NAFES_SUBJECTS.forEach(([key,label])=>{
     let cur,target,prev;
@@ -1221,7 +1382,7 @@ function renderNafesCompare(live){
     const gap = target? (cur-target).toFixed(1) : '—';
     const growth = prev? (cur-prev).toFixed(1) : '—';
     html += `<div>
-      <div style="font-size:13px; font-weight:700; margin-bottom:6px">${label} — الفجوة عن المستهدف: <span style="color:${gap<0?'#d94f3d':'#1f8a5a'}">${gap}</span> نقطة • التقدم عن العام السابق: <span style="color:${growth<0?'#d94f3d':'#1f8a5a'}">${growth}</span> نقطة</div>
+      <div style="font-size:13px; font-weight:700; margin-bottom:6px">${label} — الفجوة عن المستهدف: <span style="color:${gap<0?'#dc2626':'#16a34a'}">${gap}</span> نقطة • التقدم عن العام السابق: <span style="color:${growth<0?'#dc2626':'#16a34a'}">${growth}</span> نقطة</div>
       <div class="cb-row"><span>الحالية</span><div class="cb-track"><div class="cb-fill" style="width:${cur/max*100}%; background:${colors.cur}"></div></div><b>${cur}</b></div>
       <div class="cb-row"><span>المستهدف</span><div class="cb-track"><div class="cb-fill" style="width:${target/max*100}%; background:${colors.target}"></div></div><b>${target}</b></div>
       <div class="cb-row"><span>العام السابق</span><div class="cb-track"><div class="cb-fill" style="width:${prev/max*100}%; background:${colors.prev}"></div></div><b>${prev}</b></div>
@@ -1237,11 +1398,11 @@ let gapFilter='all';
 function setGapFilter(f){ gapFilter=f; document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.gapf===f)); renderGaps(); }
 function renderGaps(){
   const list = document.getElementById('gapsList');
-  let items = FLAT.map(i=>({...i, score:state.indicators[i.code].score||0, evi:state.indicators[i.code].evidence}));
+  let items = FLAT.map(i=>({...i, score:state.indicators[i.code].score||0, evi:hasEvi(i.code)}));
   items = items.filter(i=>{
     if(gapFilter==='score') return i.score>0 && i.score<75;
-    if(gapFilter==='evidence') return !isValidDriveLink(i.evi);
-    return i.score<90 || !isValidDriveLink(i.evi);
+    if(gapFilter==='evidence') return !i.evi;
+    return i.score<90 || !i.evi;
   });
   items.sort((a,b)=>a.score-b.score);
   if(!items.length){ list.innerHTML = `<div class="pad" style="text-align:center; color:var(--muted)">لا توجد نواقص ضمن هذا الفلتر 🎉</div>`; return; }
@@ -1249,7 +1410,7 @@ function renderGaps(){
     const sev = i.score===0? 'sev-high' : i.score<50? 'sev-high' : i.score<75? 'sev-mid' : 'sev-none';
     const chips=[];
     if(i.score<75) chips.push(`<span class="chip">الدرجة: ${i.score}%</span>`);
-    if(!isValidDriveLink(i.evi)) chips.push(`<span class="chip">بلا شاهد موثّق</span>`);
+    if(!i.evi) chips.push(`<span class="chip">بلا شاهد موثّق</span>`);
     return `<div class="gap-row"><div class="gap-sev ${sev}"></div>
       <div class="gap-body"><b>${i.code} — ${i.text}</b><p>المجال: ${DOMAIN_META[i.domain].name} — ${i.criterion}</p><div class="chips">${chips.join('')}</div></div>
       <button class="btn sm" onclick="go('domain-${i.domain}')">فتح</button>
@@ -1433,7 +1594,7 @@ function printBar(label, pct, color){
 }
 function printDashboardReport(){
   const total = weightedTotal(); const lvl = levelOf(total);
-  const colors = {1:'#4b3fa0',2:'#0e7d78',3:'#c68a1a',4:'#d94f3d'};
+  const colors = {1:'#14796e',2:'#0284c7',3:'#d99a1e',4:'#dc2626'};
   let html = `<div style="text-align:center; margin-bottom:18px">
     <h2 style="margin:0">التقرير الإحصائي الشامل للتقويم الذاتي</h2>
     <p style="color:#666">${state.school.name||'المدرسة'} ${state.school.minNo?('— الرقم الوزاري: '+state.school.minNo):''} — تاريخ الطباعة: ${new Date().toLocaleDateString('ar-SA')}</p>
@@ -1452,13 +1613,13 @@ function printDashboardReport(){
   }
   const es = evidenceStats();
   html += `<h3 style="margin-top:22px">حالة التوثيق</h3>
-    ${printBar('شواهد موثقة بروابط Drive صالحة', es.ok/es.total*100, '#0e7d78')}
+    ${printBar('شواهد موثقة بروابط Drive صالحة', es.ok/es.total*100, '#0284c7')}
     <p style="font-size:12.5px; color:#666">عدد الشواهد الموثقة: ${es.ok} من ${es.total} — عدد المؤشرات المتحققة بتميز: ${es.exc}</p>`;
   openPrintModal(html);
 }
 function printDomainReport(d){
   const meta = DOMAIN_META[d];
-  const colors = {1:'#4b3fa0',2:'#0e7d78',3:'#c68a1a',4:'#d94f3d'};
+  const colors = {1:'#14796e',2:'#0284c7',3:'#d99a1e',4:'#dc2626'};
   let html = `<div style="text-align:center; margin-bottom:18px">
     <h2 style="margin:0">تقرير مجال: ${meta.name}</h2>
     <p style="color:#666">${state.school.name||'المدرسة'} — تاريخ الطباعة: ${new Date().toLocaleDateString('ar-SA')}</p>
